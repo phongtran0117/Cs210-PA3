@@ -1,0 +1,4 @@
+cmake-build-*/
+.idea/
+*.pdf
+cs210_pa3_starter/
