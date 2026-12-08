@@ -19,10 +19,24 @@ private:
 public:
     // TODO 1: make the adjacency array. Every vertex starts with no neighbors.
     Graph(int capacity) : adj_(nullptr), capacity_(capacity), numVertices_(0), numEdges_(0) {
+        adj_ = new Node<int>*[capacity_];
+        for (int i = 0; i < capacity_; ++i) {
+            adj_[i] = nullptr;
+        }
     }
 
     // TODO 2: free every node, every int it holds, and the adjacency array.
     ~Graph() {
+        for (int v = 0; v < capacity_; ++v) {
+            Node<int>* current = adj_[v];
+            while (current != nullptr) {
+                Node<int>* next = current->next;
+                delete current->data;
+                delete current;
+                current = next;
+            }
+        }
+        delete[] adj_;
     }
 
     // Adds a vertex and returns its number. Returns -1 if the graph is full. GIVEN.
@@ -36,6 +50,15 @@ public:
 
     // TODO 3: is there an edge between a and b?
     bool hasEdge(int a, int b) const {
+        if (a < 0 || a >= numVertices_)
+        return false;
+        Node<int>* current = adj_[a];
+        while (current != nullptr) {
+            if (*(current->data) == b) {
+                return true;
+            }
+            current = current->next;
+        }
         return false;
     }
 
@@ -45,12 +68,35 @@ public:
     //   - Otherwise put b at the FRONT of a's chain, put a at the FRONT of b's chain,
     //     count the edge once, and return true.
     bool addEdge(int a, int b) {
-        return false;
+        if (a < 0 || a >= numVertices_ ||
+            b < 0 || b >= numVertices_ ||
+            a ==b || hasEdge(a,b)) {
+            return false;
+        }
+        Node<int>* nodeB = new Node<int>(new int(b));
+        nodeB->next = adj_[a];
+        adj_[a] = nodeB;
+
+        Node<int>* nodeA = new Node<int>(new int(a));
+        nodeA->next = adj_[b];
+        adj_[b] = nodeA;
+
+        numEdges_++;
+        return true;
     }
 
     // TODO 5: how many neighbors does v have?
     int degree(int v) const {
+        if ( v < 0 || v >= numVertices_ ){
         return 0;
+        }
+        int neighbours = 0;
+            Node<int>* current = adj_[v];
+            while (current != nullptr) {
+                    neighbours++;
+                    current = current->next;
+            }
+            return neighbours;
     }
 
     // The first node in v's chain. Walk it with ->next. GIVEN.
