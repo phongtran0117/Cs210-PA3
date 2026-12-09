@@ -53,3 +53,62 @@ What I didn't expect:
 
 - The path went through Iruka, not Naruto. Both are one step from Kakashi, so both paths are equally short, but Iruka was added to Konohamaru's chain last, so he is at the front and BFS reached Kakashi through him first. It's the same reason as question 2.
 - Network stats says Kakashi has the most friends, but Pain and Kisame also have 3. `printStats` only switches to a new leader when someone has strictly more friends, so in a tie, whoever comes first in the file wins.
+
+## Hash Report
+
+### Sample network (`sdsu_network.txt`)
+
+```
+Names: 17
+Buckets: 29
+Load factor: 0.586207
+Bucket 2: ## Dani Ivan
+Bucket 5: ## Ben Eli
+Bucket 6: # Gus
+Bucket 7: # Omar
+Bucket 11: # Kai
+Bucket 15: ## Hana Priya
+Bucket 16: ### Fatima Jade Nia
+Bucket 17: ## Ava Milo
+Bucket 21: # Luz
+Bucket 26: # Cruz
+Bucket 27: # Quinn
+Longest chain: 3
+```
+
+### My network (`my_network.txt`)
+
+```
+Names: 15
+Buckets: 29
+Load factor: 0.517241
+Bucket 3: ## Pain Konan
+Bucket 5: ## Konohamaru Shino
+Bucket 7: # Hinata
+Bucket 9: # Lee
+Bucket 11: # Neji
+Bucket 14: # Iruka
+Bucket 15: # Naruto
+Bucket 18: # Kakashi
+Bucket 20: # Kisame
+Bucket 21: # Gai
+Bucket 22: # Itachi
+Bucket 23: # Kiba
+Bucket 24: # Deidara
+Longest chain: 2
+```
+
+### Rehashing experiment
+
+I copied my network into `rehash_test.txt` and added PERSON lines one at a time (Sasuke, Sakura, Shikamaru, and so on), running option 5 after each one to watch the bucket count.
+
+It took **15 more names** for Buckets to change, so it changed when the 30th name was added.
+
+| | Names | Buckets | Load factor |
+|---|---|---|---|
+| Right before (14 added) | 29 | 29 | 1 |
+| Right after (15 added) | 30 | 59 | 0.508475 |
+
+**What happened:** with 29 names in 29 buckets, the load factor was exactly 1.0, which is as full as `unordered_map` lets itself get. Adding the 30th name would have pushed the load factor over 1.0, so the map did **rehashing**: it made a new, bigger bucket array (59 buckets, about double, and a prime number) and moved every name into it. Each name's bucket is its hash mod the number of buckets, so when the bucket count changed from 29 to 59, every name had to be placed again, and most of them landed in different buckets. That dropped the load factor from 1 back down to about 0.51, which keeps the chains short so lookups stay O(1) on average.
+
+Rehashing is O(n) because every name moves, but it only happens when the table fills up (at 14, 30, 60... names), so on average each insert is still O(1). One thing I noticed is that the longest chain actually went from 3 to 4 after rehashing, even though the load factor dropped by half. A lower load factor means the chains are shorter on average, but where each name lands is still up to the hash function, so one bucket can still get unlucky.

@@ -1,0 +1,47 @@
+PERSON Konohamaru Wants to be Hokage someday and won't stop saying it
+PERSON Naruto Eats ramen for breakfast, lunch, and dinner
+PERSON Iruka Academy teacher who always pays for the ramen
+PERSON Kakashi Shows up three hours late with a book in hand
+PERSON Gai Challenges everyone to a race, even on rest days
+PERSON Lee Does 500 push-ups before sunrise
+PERSON Neji Takes destiny way too seriously
+PERSON Hinata Quietly cheers for everyone from the back
+PERSON Kiba Never goes anywhere without his dog
+PERSON Shino Knows more about bugs than anyone should
+PERSON Pain Runs the group chat with an iron fist
+PERSON Itachi Says very little but always knows everything
+PERSON Kisame Brings a giant sword to every meeting
+PERSON Deidara Thinks every project needs a bigger explosion
+PERSON Konan Folds paper into anything you can imagine
+PERSON Sasuke Added for the rehash test
+PERSON Sakura Added for the rehash test
+PERSON Shikamaru Added for the rehash test
+PERSON Choji Added for the rehash test
+PERSON Ino Added for the rehash test
+PERSON Tenten Added for the rehash test
+PERSON Tsunade Added for the rehash test
+PERSON Jiraiya Added for the rehash test
+PERSON Orochimaru Added for the rehash test
+PERSON Gaara Added for the rehash test
+PERSON Temari Added for the rehash test
+PERSON Kankuro Added for the rehash test
+PERSON Minato Added for the rehash test
+PERSON Kushina Added for the rehash test
+PERSON Yamato Added for the rehash test
+
+FRIENDS Konohamaru Naruto
+FRIENDS Konohamaru Iruka
+FRIENDS Naruto Kakashi
+FRIENDS Iruka Kakashi
+FRIENDS Kakashi Gai
+FRIENDS Gai Lee
+FRIENDS Lee Neji
+FRIENDS Neji Hinata
+FRIENDS Hinata Kiba
+FRIENDS Kiba Shino
+FRIENDS Pain Itachi
+FRIENDS Itachi Kisame
+FRIENDS Kisame Deidara
+FRIENDS Deidara Konan
+FRIENDS Konan Pain
+FRIENDS Pain Kisame
